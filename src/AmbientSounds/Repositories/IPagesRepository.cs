@@ -14,7 +14,7 @@ public interface IPagesRepository
     /// Retrieves data for the catalogue page.
     /// </summary>
     /// <returns>List of catalogue rows that define the page.</returns>
-    Task<IReadOnlyList<CatalogueRow>> GetCataloguePageAsync();
+    Task<IReadOnlyList<AssetRow>> GetCataloguePageAsync(CancellationToken ct = default);
 
     /// <summary>
     /// Retrieves data for channels page.
@@ -26,5 +26,5 @@ public interface IPagesRepository
     /// Retrieves data for the meditate page.
     /// </summary>
     /// <returns>List of catalogue rows taht define the page.</returns>
-    Task<IReadOnlyList<CatalogueRow>> GetMeditatePageAsync(CancellationToken ct);
+    Task<IReadOnlyList<AssetRow>> GetMeditatePageAsync(CancellationToken ct = default);
 }

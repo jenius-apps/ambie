@@ -9,7 +9,7 @@ namespace AmbientSounds.Factories;
 
 public class AssetRowVmFactory(IServiceProvider serviceProvider) : IAssetRowVmFactory
 {
-    public CatalogueRowViewModel Create(CatalogueRow row)
+    public CatalogueRowViewModel CreateSoundCatalogueRowVm(AssetRow row)
     {
         return new CatalogueRowViewModel(
             row,

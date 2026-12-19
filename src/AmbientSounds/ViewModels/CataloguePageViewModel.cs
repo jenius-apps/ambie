@@ -6,7 +6,6 @@ using AmbientSounds.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using JeniusApps.Common.Telemetry;
-using JeniusApps.Common.Tools;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -83,12 +82,12 @@ public partial class CataloguePageViewModel : ObservableObject
                 CategoryFilters.Add(_categoryVmFactory.Create(category));
             }
 
-            IReadOnlyList<CatalogueRow> rows = await _pageCache.GetCatalogueRowsAsync();
+            IReadOnlyList<AssetRow> rows = await _pageCache.GetCatalogueRowsAsync(ct);
             ct.ThrowIfCancellationRequested();
-            foreach (CatalogueRow row in rows)
+            foreach (AssetRow row in rows)
             {
                 ct.ThrowIfCancellationRequested();
-                CatalogueRowViewModel vm = _vmFactory.Create(row);
+                CatalogueRowViewModel vm = _vmFactory.CreateSoundCatalogueRowVm(row);
                 tasks.Add(vm.LoadAsync(launchArgs, ct));
                 Rows.Add(vm);
 

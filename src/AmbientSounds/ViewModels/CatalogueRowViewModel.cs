@@ -18,10 +18,10 @@ public partial class CatalogueRowViewModel : ObservableObject
     private readonly IAssetLocalizer _assetLocalizer;
     private readonly ICatalogueService _dataProvider;
     private readonly ISoundVmFactory _soundVmFactory;
-    private readonly CatalogueRow _row;
+    private readonly AssetRow _row;
 
     public CatalogueRowViewModel(
-        CatalogueRow row,
+        AssetRow row,
         IAssetLocalizer assetLocalizer,
         ICatalogueService dataProvider,
         ISoundVmFactory soundVmFactory)
@@ -53,12 +53,12 @@ public partial class CatalogueRowViewModel : ObservableObject
         ct.ThrowIfCancellationRequested();
         RowVisible = false;
 
-        Title = _assetLocalizer.GetLocalName(_row);
+        Title = _assetLocalizer.GetLocalInfo(_row)?.Name ?? _row.Id;
         IReadOnlyList<Sound>? sounds = null;
 
         try
         {
-            sounds = await _dataProvider.GetSoundsAsync(_row.SoundIds);
+            sounds = await _dataProvider.GetSoundsAsync(_row.Assets);
         }
         catch { }
 
@@ -81,7 +81,7 @@ public partial class CatalogueRowViewModel : ObservableObject
             }
 
             // We only want to sort if the row is NOT the "new" group.
-            IEnumerable<OnlineSoundViewModel> sortedVmList = _row.Name.Equals("new", StringComparison.OrdinalIgnoreCase)
+            IEnumerable<OnlineSoundViewModel> sortedVmList = _row.Id.Equals("new", StringComparison.OrdinalIgnoreCase)
                 ? vmList
                 : vmList.OrderBy(x => x.Name);
 
@@ -99,7 +99,7 @@ public partial class CatalogueRowViewModel : ObservableObject
 
     private void HandleLaunchArgs(string? launchArgs)
     {
-        if (launchArgs == LaunchConstants.NewSoundArgument && _row.Name.ToLower() == "new")
+        if (launchArgs == LaunchConstants.NewSoundArgument && _row.Id.ToLower() == "new")
         {
             NewAnimationVisible = true;
         }
