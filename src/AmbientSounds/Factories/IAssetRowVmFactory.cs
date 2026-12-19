@@ -6,7 +6,7 @@ namespace AmbientSounds.Factories;
 
 public interface IAssetRowVmFactory
 {
-    CatalogueRowViewModel Create(CatalogueRow row);
+    CatalogueRowViewModel CreateSoundCatalogueRowVm(AssetRow row);
 
     /// <summary>
     /// Creates a <see cref="ChannelRowViewModel"/>.

@@ -14,7 +14,7 @@ public interface IPageCache
     /// Retrieves list of catalogue page data.
     /// </summary>
     /// <returns>List of catalogue rows that define the page.</returns>
-    Task<IReadOnlyList<CatalogueRow>> GetCatalogueRowsAsync();
+    Task<IReadOnlyList<AssetRow>> GetCatalogueRowsAsync(CancellationToken ct = default);
 
     /// <summary>
     /// Retrieves list of channel page data. 
@@ -26,5 +26,5 @@ public interface IPageCache
     /// Retrieves list of meditate page data.
     /// </summary>
     /// <returns>List of meditate rows that define the page.</returns>
-    Task<IReadOnlyList<CatalogueRow>> GetMeditatePageRowsAsync(CancellationToken ct = default);
+    Task<IReadOnlyList<AssetRow>> GetMeditatePageRowsAsync(CancellationToken ct = default);
 }

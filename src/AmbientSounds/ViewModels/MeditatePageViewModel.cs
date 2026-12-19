@@ -143,14 +143,14 @@ public partial class MeditatePageViewModel : ObservableObject
     private async Task LoadRowsAsync(CancellationToken ct)
     {
         ct.ThrowIfCancellationRequested();
-        IReadOnlyList<CatalogueRow> rows = await _pageCache.GetMeditatePageRowsAsync(ct);
+        IReadOnlyList<AssetRow> rows = await _pageCache.GetMeditatePageRowsAsync(ct);
         ct.ThrowIfCancellationRequested();
 
         List<Task> tasks = [];
-        foreach (CatalogueRow row in rows)
+        foreach (AssetRow row in rows)
         {
             ct.ThrowIfCancellationRequested();
-            CatalogueRowViewModel vm = _catalogueRowVmFactory.Create(row);
+            CatalogueRowViewModel vm = _catalogueRowVmFactory.CreateSoundCatalogueRowVm(row);
             tasks.Add(vm.LoadAsync(null, ct));
             Rows.Add(vm);
         }

@@ -27,18 +27,19 @@ public class PagesRepository : IPagesRepository
     }
 
     /// <inheritdoc/>
-    public async Task<IReadOnlyList<CatalogueRow>> GetCataloguePageAsync()
+    public async Task<IReadOnlyList<AssetRow>> GetCataloguePageAsync(CancellationToken ct = default)
     {
-        string url = _pagesUrl + "/catalogue";
-        return await GetCatalogueRowsAsync(url);
+        //string url = _pagesUrl + "/catalogue2";
+        string url = "https://ambiecataloguestorage.blob.core.windows.net/pages/cataloguepage2.json";
+        return await GetAssetRowsAsync(url, ct);
     }
 
     /// <inheritdoc/>
-    public async Task<IReadOnlyList<CatalogueRow>> GetMeditatePageAsync(CancellationToken ct)
+    public async Task<IReadOnlyList<AssetRow>> GetMeditatePageAsync(CancellationToken ct = default)
     {
         ct.ThrowIfCancellationRequested();
         string url = _pagesUrl + "/meditate";
-        return await GetCatalogueRowsAsync(url, ct);
+        return await GetAssetRowsAsync(url, ct);
     }
 
     /// <inheritdoc/>
@@ -57,26 +58,6 @@ public class PagesRepository : IPagesRepository
         {
             using Stream result = await _client.GetStreamAsync(url);
             AssetRow[]? results = await JsonSerializer.DeserializeAsync(result, AmbieJsonSerializerContext.CaseInsensitive.AssetRowArray, ct);
-            return results ?? [];
-        }
-        catch (OperationCanceledException)
-        {
-            throw;
-        }
-        catch
-        {
-            return [];
-        }
-    }
-
-    private async Task<IReadOnlyList<CatalogueRow>> GetCatalogueRowsAsync(string url, CancellationToken ct = default)
-    {
-        ct.ThrowIfCancellationRequested();
-
-        try
-        {
-            using Stream result = await _client.GetStreamAsync(url);
-            CatalogueRow[]? results = await JsonSerializer.DeserializeAsync(result, AmbieJsonSerializerContext.CaseInsensitive.CatalogueRowArray, ct);
             return results ?? [];
         }
         catch (OperationCanceledException)

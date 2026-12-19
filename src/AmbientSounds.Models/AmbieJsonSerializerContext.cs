@@ -41,7 +41,6 @@ namespace AmbientSounds.Models;
 [JsonSerializable(typeof(AssetRow[]), GenerationMode = JsonSourceGenerationMode.Metadata)] // Only used to deserialize
 [JsonSerializable(typeof(Category[]), GenerationMode = JsonSourceGenerationMode.Metadata)] // Only used to deserialize
 [JsonSerializable(typeof(Category))]
-[JsonSerializable(typeof(CatalogueRow))]
 [JsonSerializable(typeof(FocusHistory))]
 [JsonSerializable(typeof(StreakHistory))]
 [JsonSerializable(typeof(SoundUsageHistory))]
@@ -50,7 +49,6 @@ namespace AmbientSounds.Models;
 [JsonSerializable(typeof(FocusTask[]), GenerationMode = JsonSourceGenerationMode.Metadata)] // Only used to deserialize
 [JsonSerializable(typeof(IEnumerable<FocusTask>))]
 [JsonSerializable(typeof(Video[]), GenerationMode = JsonSourceGenerationMode.Metadata)] // Only used to deserialize
-[JsonSerializable(typeof(CatalogueRow[]), GenerationMode = JsonSourceGenerationMode.Metadata)] // Only used to deserialize
 [JsonSerializable(typeof(IList<Video>))]
 [JsonSerializable(typeof(SyncData))]
 [JsonSerializable(typeof(PromoCode))]
